@@ -1244,3 +1244,14 @@ MIT © Onyx Dev Tools. See [LICENSE](./LICENSE).
 ---
 
 > **Keywords:** Onyx Database Python SDK, Onyx Cloud Database, Onyx NoSQL Graph Database client, Python query builder, tables helper, typed database client, Pydantic models, streaming, schema API
+
+## Insert without overwriting
+
+`insert` uses `POST /data/{databaseId}/{table}` (Onyx 4.2.9) and returns the new entity on `201 Created`. An identifier already present in the same partition returns HTTP `409` with the database exception message; the existing row is preserved. `save` continues to insert or update. Writes are not retried automatically.
+
+```python
+db.insert("Account", {"id": "acct_new", "name": "Primary", "balance": 0})
+# Async clients: await db.insert("Account", {"id": "acct_other"})
+```
+
+Arrays, where supported by the client, run sequentially and can partially complete before an error. Cascade children use save semantics. Inspect uncertain outcomes before retrying; never fall back to save to bypass a conflict.

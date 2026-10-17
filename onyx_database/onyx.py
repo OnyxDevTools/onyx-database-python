@@ -316,6 +316,17 @@ class OnyxDatabase:
         path = f"/data/{self._database_id}/{table}{query}"
         return self._entity_request("PUT", path, entity_or_entities)
 
+    def insert(self, table: str, entity_or_entities: Any, options: Optional[Dict[str, Any]] = None) -> Any:
+        """Insert new roots; duplicate IDs in a partition raise HTTP 409. Batches may partially complete; cascade children use save."""
+        params = []
+        opts = options or {}
+        rels = opts.get("relationships") or []
+        if rels:
+            params.append(f"relationships={','.join(map(str, rels))}")
+        query = f"?{'&'.join(params)}" if params else ""
+        path = f"/data/{self._database_id}/{table}{query}"
+        return self._entity_request("POST", path, entity_or_entities)
+
     def batch_save(self, table: str, entities: Iterable[Any], batch_size: int = 1000, options: Optional[Dict[str, Any]] = None) -> None:
         chunk: list = []
         for entity in entities:

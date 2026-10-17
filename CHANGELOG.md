@@ -9,6 +9,13 @@
   matching ordinary condition helpers. The builder-level method remains as a
   compatibility shortcut.
 
+## 2.5.2 - 2026-10-16
+
+- Add synchronous and asynchronous `insert` methods for creating entities without
+  overwriting existing identifiers in the same partition. Duplicate inserts
+  preserve the server's HTTP 409 status and exception message.
+- Reuse JSON/MessagePack transport for inserts while retaining save/upsert behavior.
+
 ## 2.5.1 - 2026-09-03
 
 - Made MessagePack v1 the default transport for entity CRUD, query, and change
