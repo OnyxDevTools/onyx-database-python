@@ -9,6 +9,10 @@
   matching ordinary condition helpers. The builder-level method remains as a
   compatibility shortcut.
 
+## 2.5.3
+
+- Export typed chat messages, text parts and image URL parts for synchronous and asynchronous requests. Existing dictionaries and text prompts continue to work.
+
 ## 2.5.2 - 2026-10-16
 
 - Add synchronous and asynchronous `insert` methods for creating entities without

@@ -219,6 +219,20 @@ python benchmarks/entity_wire_benchmark.py --records 100 --iterations 2000 --sam
 
 ## Use Onyx AI (ChatGPT-compatible)
 
+For [image chat](examples/vision.py), run `python examples/vision.py` for a public photo or pass a local JPEG path to encode its bytes. The same payload works with `await onyx_async.init().ai.chat(request)` and with streaming. Existing dictionary calls work without importing the optional `AiChatMessage` and `AiChatContentPart` types.
+
+```py
+from onyx_database import onyx
+
+url = "https://raw.githubusercontent.com/pytorch/hub/master/images/dog.jpg"
+# For local bytes use "data:image/jpeg;base64," + base64.b64encode(data).decode("ascii").
+request = {"model": "tier:fast:codex", "messages": [{"role": "user", "content": [
+    {"type": "text", "text": "Describe this photo."},
+    {"type": "image_url", "image_url": {"url": url, "detail": "auto"}},
+]}]}
+print(onyx.init().ai.chat(request)["choices"][0]["message"]["content"])
+```
+
 Onyx AI shares the same key/secret as the database client. Use `db.ai` for chat, models, and script approvals; `db.chat()`/`db.chat('...')` remain supported. Shorthand chat defaults to `defaultModel` (or `ONYX_DEFAULT_MODEL`), which falls back to `onyx`. The AI base URL defaults to `https://ai.onyx.dev` and can be overridden via `aiBaseUrl`/`ai_base_url` in config or `ONYX_AI_BASE_URL` in the environment.
 
 ```py
@@ -239,7 +253,7 @@ print(quick)
 # Full request via db.ai
 completion = db.ai.chat(
     {
-        "model": "onyx-chat",
+        "model": "tier:fast:codex",
         "messages": [{"role": "user", "content": "Summarize last week's signups."}],
     }
 )
@@ -248,7 +262,7 @@ print(completion["choices"][0]["message"]["content"])
 # Override shorthand defaults (raw=True returns full response)
 custom = db.chat(
     "List three colors.",
-    model="onyx-chat",
+    model="tier:fast:codex",
     role="user",
     temperature=0.2,
     raw=True,
@@ -276,7 +290,7 @@ if approval["requiresApproval"]:
 ```py
 stream = db.ai.chat(
     {
-        "model": "onyx-chat",
+        "model": "tier:fast:codex",
         "stream": True,
         "messages": [{"role": "user", "content": "Draft an onboarding email."}],
     }

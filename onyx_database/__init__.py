@@ -1,5 +1,6 @@
 """Public entrypoint for the Onyx Database Python SDK."""
 
+from .ai import AiChatContentPart, AiChatMessage, AiImagePart, AiImageUrl, AiTextPart
 from .config import WireFormat
 from .errors import (
     OnyxConfigError,
@@ -104,6 +105,11 @@ from .helpers.aggregates import (
 )
 
 __all__ = [
+    "AiChatContentPart",
+    "AiChatMessage",
+    "AiImagePart",
+    "AiImageUrl",
+    "AiTextPart",
     "OnyxFacade",
     "OnyxAsyncFacade",
     "onyx",

@@ -3,9 +3,39 @@
 from __future__ import annotations
 
 import asyncio
-from typing import Any, AsyncIterator, IO, Iterator, Optional
+from typing import Any, AsyncIterator, IO, Iterator, Literal, NotRequired, Optional, TypedDict
 
 from .http import parse_json_allow_nan
+
+
+class AiTextPart(TypedDict):
+    type: Literal["text"]
+    text: str
+
+
+class AiImageUrl(TypedDict):
+    """Public HTTPS URL or Base64 data URL with an optional detail preference."""
+
+    url: str
+    detail: NotRequired[Literal["auto", "low", "high"]]
+
+
+class AiImagePart(TypedDict):
+    type: Literal["image_url"]
+    image_url: AiImageUrl
+
+
+AiChatContentPart = AiTextPart | AiImagePart
+
+
+class AiChatMessage(TypedDict):
+    """Ordered text and image parts are supported on user turns."""
+
+    role: Literal["system", "user", "assistant", "tool"]
+    content: NotRequired[str | list[AiChatContentPart] | None]
+    name: NotRequired[str]
+    tool_calls: NotRequired[list[dict[str, Any]] | None]
+    tool_call_id: NotRequired[str | None]
 
 
 def iter_sse(stream: IO[bytes]) -> Iterator[Any]:
